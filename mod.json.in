@@ -1,7 +1,7 @@
 {
-  "id": "com.example.my_mod",
-  "name": "My Mod",
+  "id": "com.woodiertexas.bank_of_hyrule",
+  "name": "Bank of Hyrule",
   "version": "@PROJECT_VERSION@",
-  "author": "You",
-  "description": "An example Dusklight mod"
+  "author": "woodiertexas",
+  "description": "Banking, the thing you do often; now available in Twilight Princess."
 }
