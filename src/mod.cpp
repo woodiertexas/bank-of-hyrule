@@ -75,7 +75,7 @@ static void addNumericControl(UiElementHandle pane, const std::string& title, co
 }
 */
 
-static std::string commaDelineateNumeral(const int64_t numeral, const char separator) {
+static std::string commaDelineateNumeral(const int64_t numeral, const std::string& separator) {
     std::string stringifiedNumeral = std::to_string(numeral);
 
     if (stringifiedNumeral.length() < 3) {
@@ -83,7 +83,7 @@ static std::string commaDelineateNumeral(const int64_t numeral, const char separ
     }
 
     for (int i = stringifiedNumeral.length() - 3; i > 0; i -= 3) {
-        stringifiedNumeral.insert(i, &separator);
+        stringifiedNumeral.insert(i, separator);
     }
 
     return stringifiedNumeral;
@@ -132,9 +132,11 @@ static ModResult buildModUi(ModContext*, const UiElementHandle panel, void*, Mod
 
 static ModResult updateModUi(ModContext*, void*, ModError*) {
     rupeeWalletBalance = dComIfGs_getRupee();
+    const std::string formattedWalletBalance = std::format("wallet: {}", commaDelineateNumeral(rupeeWalletBalance, ","));
+    const std::string formattedBankBalance = std::format("bank: {}", commaDelineateNumeral(rupeeBankBalance, ","));
 
-    svc_ui->elem_set_text(mod_ctx, walletBalanceText, std::format("you have {} rupees in your wallet", commaDelineateNumeral(rupeeWalletBalance, ',')).c_str());
-    svc_ui->elem_set_text(mod_ctx, bankBalanceText, std::format("you have {} rupees in your bank account", commaDelineateNumeral(rupeeBankBalance, ',')).c_str());
+    svc_ui->elem_set_text(mod_ctx, walletBalanceText, formattedWalletBalance.c_str());
+    svc_ui->elem_set_text(mod_ctx, bankBalanceText, formattedBankBalance.c_str());
     return MOD_OK;
 }
 
