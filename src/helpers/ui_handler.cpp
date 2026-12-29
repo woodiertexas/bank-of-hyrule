@@ -4,7 +4,7 @@
 #include <fmt/format.h>
 
 #include "mods/api.h"
-#include "mods/svc/ui_handler.h"
+#include "mods/svc/ui.h"
 #include "mods/svc/log.h"
 
 namespace UiHandler {

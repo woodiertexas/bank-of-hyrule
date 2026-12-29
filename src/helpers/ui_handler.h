@@ -4,7 +4,7 @@
 #include <string>
 
 #include "mods/api.h"
-#include "mods/svc/ui_handler.h"
+#include "mods/svc/ui.h"
 
 namespace UiHandler {
     ModResult addControl(UiElementHandle pane, UiControlDesc &control);
