@@ -22,9 +22,10 @@ configure_file(mod.json.in "${CMAKE_CURRENT_BINARY_DIR}/mod.json" @ONLY NEWLINE_
 
 add_mod(bank_of_hyrule
         FEATURES game fmt          # remove for service/asset-only mods; add webgpu for GfxService
-        SOURCES src/mod.cpp
+        SOURCES
+            src/mod.cpp
+            src/helpers/ui_handler.cpp
+            src/helpers/misc.cpp
         MOD_JSON "${CMAKE_CURRENT_BINARY_DIR}/mod.json"
         RES_DIR res            # mod resources, including icon.png and banner.png
-        #OVERLAY_DIR overlay    # game file overlays; remove if unused
-        #TEXTURES_DIR textures  # texture replacements; remove if unused
 )
