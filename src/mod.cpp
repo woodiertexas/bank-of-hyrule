@@ -44,7 +44,7 @@ static void alsoDoNothing(ModContext*, void*, auto*) {}
 static ModResult addControl(const UiElementHandle pane, UiControlDesc &control) {
     const ModResult result = svc_ui->pane_add_control(mod_ctx, pane, &control, nullptr);;
     if (result != MOD_OK) {
-        svc_log->info(mod_ctx, std::format("Could not add the following control: {}, Result: {}", control.label, std::to_string(result)).c_str());
+        svc_log->info(mod_ctx, fmt::format("Could not add the following control: {}, Result: {}", control.label, std::to_string(result)).c_str());
         return result;
     }
 
@@ -184,8 +184,8 @@ static ModResult buildModUi(ModContext*, const UiElementHandle panel, void*, Mod
 
 static ModResult updateModUi(ModContext*, void*, ModError*) {
     rupeeWalletBalance = dComIfGs_getRupee();
-    const std::string formattedWalletBalance = std::format("Wallet: {}", commaDelineateNumeral(rupeeWalletBalance, ","));
-    const std::string formattedBankBalance = std::format("Bank: {}", commaDelineateNumeral(rupeeBankBalance, ","));
+    const std::string formattedWalletBalance = fmt::format("Wallet: {}", commaDelineateNumeral(rupeeWalletBalance, ","));
+    const std::string formattedBankBalance = fmt::format("Bank: {}", commaDelineateNumeral(rupeeBankBalance, ","));
 
     svc_ui->elem_set_text(mod_ctx, walletBalanceText, formattedWalletBalance.c_str());
     svc_ui->elem_set_text(mod_ctx, bankBalanceText, formattedBankBalance.c_str());
@@ -218,7 +218,7 @@ extern "C" {
         panel.build = buildModUi;
         panel.update = updateModUi;
         svc_ui->register_mods_panel(mod_ctx, &panel);
-        svc_log->info(mod_ctx, std::format("{} initialized ^_^", MOD_ID).c_str());
+        svc_log->info(mod_ctx, fmt::format("{} initialized ^_^", MOD_ID).c_str());
         return MOD_OK;
     }
 
